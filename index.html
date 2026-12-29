@@ -124,32 +124,137 @@ input{font:inherit;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,
 #box button:focus-visible,#box button:focus{outline:3px solid #ffd34d!important;outline-offset:2px}
 .slot.uni{box-shadow:0 0 10px rgba(208,138,255,.7)}
 
-/* ---- mobile build ---- */
-html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;height:100%}
-#box{-webkit-overflow-scrolling:touch;touch-action:pan-y}canvas{touch-action:none}
+/* ---- mobile build (aligned layout) ---- */
+html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;height:100%}
+canvas{touch-action:none}
+body.mob{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 #joy{position:fixed;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;border:2px solid rgba(255,255,255,.28);background:radial-gradient(circle,rgba(255,255,255,.07),rgba(255,255,255,.02));display:none;pointer-events:none;z-index:4}
 #joy i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(255,220,160,.75),rgba(255,140,60,.45));box-shadow:0 0 16px rgba(255,150,60,.5)}
-#joyhint{position:fixed;left:50%;bottom:30%;transform:translateX(-50%);color:#fff9;font-size:14px;pointer-events:none;display:none;text-shadow:0 1px 3px #000;z-index:3}
-body.mob #dashp,body.mob #abilp{pointer-events:auto;left:auto;transform:none;width:84px;height:84px;border-radius:50%;padding:0;display:none;flex-direction:column;align-items:center;justify-content:center;font-size:11px;letter-spacing:1px;touch-action:none;z-index:4}
-body.mob #dashp{right:calc(18px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom))}
-body.mob #abilp{right:calc(112px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));width:74px;height:74px}
+#joyhint{position:fixed;left:50%;bottom:34%;transform:translateX(-50%);color:#fff9;font-size:14px;pointer-events:none;display:none;text-shadow:0 1px 3px #000;z-index:3;white-space:nowrap}
+
+/* panels / menus */
+body.mob #panel{z-index:10;padding:calc(var(--st) + 8px) calc(var(--sr) + 8px) calc(var(--sb) + 8px) calc(var(--sl) + 8px);align-items:center;justify-content:center}
+body.mob #box{width:100%;max-width:560px;max-height:100%;padding:14px 12px;-webkit-overflow-scrolling:touch;touch-action:pan-y;overflow-x:hidden}
+body.mob h1{font-size:24px;letter-spacing:2px}body.mob h2{font-size:20px;margin:2px 0 4px;letter-spacing:1px}
+body.mob .sub{font-size:13px;margin:0 0 8px}
+body.mob .key,body.mob .vsh{display:none}
+body.mob input{font-size:16px}
+body.mob button{touch-action:manipulation}
+body.mob .gold{font-size:13px;padding:5px 12px;margin-bottom:8px}
+body.mob .cards{flex-direction:column;align-items:stretch;gap:8px}
+body.mob .card{width:100%;padding:10px}
+body.mob .cbtns{gap:6px}
+body.mob #toast{z-index:12;font-size:13px;max-width:86vw;text-align:center;top:auto;bottom:calc(var(--sb) + 14px);padding:8px 14px}
+body.mob.inrun #toast{bottom:auto;top:calc(var(--st) + 238px)}
+
+/* main menu: START / CONTINUE full width, the rest in two even columns */
+body.mob .vsmain{gap:4px}
+body.mob .vstitle{font-size:clamp(30px,10vw,44px);margin:2px 0 10px}
+body.mob .vsbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+body.mob .vsbtn{font-size:14px;letter-spacing:1px;padding:11px 6px;border-width:2px;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;margin:0}
+body.mob .vsbtn small{font-size:10px;letter-spacing:.3px;margin-top:2px}
+body.mob .vsbtn.start,body.mob .vsbtn.cont,body.mob .vsbtn.le,body.mob .vsbtn[data-a=settings]{grid-column:1/-1}
+body.mob .vsbtn.start{font-size:20px;min-height:56px}
+@media (orientation:landscape){body.mob .vsbtns{grid-template-columns:repeat(3,1fr)}body.mob .vsbtn[data-a=settings]{grid-column:auto}body.mob .vstitle{font-size:30px;margin:0 0 6px}}
+
+/* hero + map selection */
+body.mob .topbar{margin-bottom:6px;flex-wrap:nowrap}body.mob .topbar .tl{flex-wrap:nowrap}
+body.mob .vsgold{font-size:15px}
+body.mob .stepT{font-size:12px;letter-spacing:1px;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+body.mob .stepT .hint{flex-basis:100%;order:3;font-size:10px;line-height:1.3;margin-left:32px;text-transform:none;letter-spacing:0}
+body.mob .clsrow{grid-template-columns:repeat(3,1fr);gap:6px}
+body.mob .clscard{padding:8px 4px 8px;gap:2px;border-width:2px!important}
+body.mob .clscard img{width:46px;height:46px}
+body.mob .clscard b{font-size:12px}
+body.mob .clscard small{font-size:9.5px;min-height:0;line-height:1.2}
+body.mob .clscard .badge{font-size:8.5px;padding:2px 5px}
+body.mob .lockico{font-size:11px;top:5px;right:5px}
+body.mob .maps{grid-template-columns:1fr 1fr;gap:6px;margin:2px 0}
+body.mob .mapc{height:58px;border-width:2px}
+body.mob .mapc div{padding:5px 8px}
+body.mob .mapc b{font-size:12px;white-space:normal;line-height:1.15;display:block}
+body.mob .mapc small{font-size:9.5px;line-height:1.2}
+body.mob .chal{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;justify-content:stretch;text-align:left}
+body.mob .chal>span{margin:0!important;font-size:13px}
+body.mob .chal .seg{display:flex;gap:4px}
+body.mob .chal .seg button,body.mob .chal>button{margin:0;min-width:0;flex:1;padding:9px 0}
+body.mob .chal>button{justify-self:start;min-width:84px;flex:none}
+body.mob .startbtn{position:sticky;bottom:-8px;z-index:3;width:100%;margin:10px 0 0;padding:12px 10px;font-size:18px;letter-spacing:1px}
+body.mob .startbtn small{font-size:11px}
+body.mob #nameIn{max-width:none}
+
+/* save slots */
+body.mob .slotlist{gap:10px;margin:8px 0}
+body.mob .slotc{grid-template-columns:60px 1fr;gap:6px 10px;padding:10px;align-items:center}
+body.mob .slotc .sn{grid-column:1/-1;text-align:left;font-size:10px}
+body.mob .slotc img{display:block;width:60px;height:60px}
+body.mob .slotc .sinfo{grid-column:2;min-width:0}
+body.mob .sinfo b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.mob .sinfo small{font-size:11px;line-height:1.3}
+body.mob .sbtns{grid-column:1/-1;display:flex;flex-wrap:nowrap;gap:6px;justify-content:stretch}
+body.mob .sbtns button{flex:1 1 0;min-width:0;margin:0;padding:10px 4px;font-size:12px;white-space:nowrap}
+body.mob .sbtns button.primary{flex:1.6 1 0}
+body.mob .slotc.empty{grid-template-columns:1fr}
+body.mob .slotc.empty .sinfo{grid-column:1}
+body.mob .modebadge{font-size:10px}
+
+/* armory / lists */
+body.mob .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 10px}
+body.mob .tabs button{margin:0;padding:9px 2px;font-size:13px}
+body.mob .grid{grid-template-columns:1fr;gap:8px}
+body.mob .shop{padding:10px}
+body.mob .shop button{width:100%;margin:2px 0 0}
+body.mob .achgrid,body.mob .story{max-height:none;overflow:visible;padding:0}
+body.mob .achgrid{grid-template-columns:1fr}
+body.mob .achbar{max-width:none}
+body.mob .skcls{padding:8px;gap:6px}
+body.mob .skcls .stepT{width:100%}
+body.mob .skc{width:calc((100% - 12px)/3);padding:6px 2px!important;margin:0!important}
+body.mob .confirmbox{padding:10px;gap:10px}
+body.mob .confirmbox>img{width:64px;height:64px}
+body.mob .bgrid{grid-template-columns:1fr 1fr}
+body.mob .stickyback{position:sticky;bottom:-14px;z-index:3;margin:10px -12px -14px!important;padding:10px 12px calc(10px);background:linear-gradient(rgba(10,13,28,0),#0a0d1c 38%);text-align:center}
+body.mob .stickyback button{width:100%;margin:0;padding:12px}
+
+/* settings */
+body.mob .setbox{max-width:none}
+body.mob .setrow{flex-wrap:wrap;gap:6px 10px;padding:9px 2px;font-size:14px}
+body.mob .setrow:has(.seg){flex-direction:column;align-items:stretch}
+body.mob .setrow .seg{display:flex;gap:4px;width:100%}
+body.mob .setrow .seg button{flex:1 1 0;min-width:0;margin:0;padding:9px 0;font-size:12px}
+body.mob .setrow>button{min-width:64px;margin:0}
+body.mob .setrow>span:first-child{flex:1 1 0;min-width:0}
+body.mob .setrow input{width:100%!important;max-width:150px}
+
+/* in-run HUD: row 1 timer | kills + pause, row 2 hero panel | minimap */
+body.mob #top{left:calc(var(--sl) + 8px);top:calc(var(--st) + 6px);transform:scale(.72);transform-origin:0 0;padding:6px 16px}
+body.mob #tr{top:calc(var(--st) + 6px);right:calc(var(--sr) + 8px);gap:6px}
+body.mob #tr .pill{padding:8px 12px;font-size:15px}
+body.mob #pbtn{width:40px;height:40px;font-size:14px}
+body.mob #hud{top:calc(var(--st) + 60px);left:calc(var(--sl) + 8px);transform:scale(.56);transform-origin:0 0}
+body.mob #mm{width:104px;height:104px;top:calc(var(--st) + 60px);right:calc(var(--sr) + 8px)}
+body.mob #bossbar{top:calc(var(--st) + 186px);width:calc(100vw - 24px);max-width:420px;padding:6px 10px;font-size:10px}
+body.mob #dashp,body.mob #abilp{pointer-events:auto;position:fixed;left:auto;top:auto;transform:none;border-radius:50%;padding:0;flex-direction:column;align-items:center;justify-content:center;gap:2px;touch-action:none;z-index:4;text-align:center;font-size:10px;letter-spacing:.5px;line-height:1.15;overflow:hidden}
+body.mob #dashp{width:88px;height:88px;right:calc(var(--sr) + 16px);bottom:calc(var(--sb) + 20px)}
+body.mob #abilp{width:76px;height:76px;right:calc(var(--sr) + 112px);bottom:calc(var(--sb) + 20px)}
 body.mob #dashp small,body.mob #abilp small{display:none}
-body.mob #dashp .bar,body.mob #abilp .bar{width:54px;height:5px;margin-top:6px}
-body.mob #abiln{font-size:10px;line-height:1.1;max-width:66px;text-align:center}
-body.mob #dashp:active,body.mob #abilp:active{filter:brightness(1.4)}
-body.mob #hud{transform:scale(.62);transform-origin:0 0;top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left))}
-body.mob #mm{width:104px;height:104px;top:calc(54px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right))}
-body.mob #tr{top:calc(8px + env(safe-area-inset-top));right:calc(8px + env(safe-area-inset-right))}
-body.mob #top{transform:translateX(-50%) scale(.72);transform-origin:50% 0;top:4px}
-body.mob #bossbar{top:58px}
-body.mob #toast{bottom:auto;top:34%;font-size:13px;max-width:80vw;text-align:center}
-body.mob #box{padding:14px 12px;width:96%;max-height:94vh}
-body.mob h1{font-size:24px}body.mob h2{font-size:20px;margin:4px 0}
-body.mob .card{width:min(240px,88vw);padding:10px}
-body.mob .key{display:none}
-@media (max-height:520px){body.mob .vstitle{font-size:30px;margin:2px 0 6px}body.mob .vsbtns{display:grid;grid-template-columns:1fr 1fr;width:min(640px,96%);gap:8px}body.mob .vsbtn{font-size:14px;padding:8px 6px;letter-spacing:1px}body.mob .vsbtn.start,body.mob .vsbtn.cont{grid-column:1/-1}body.mob .vsbtn small{font-size:10px}}
-@media (orientation:portrait){body.mob #hud{transform:scale(.55)}body.mob #top{top:calc(128px + env(safe-area-inset-top));transform:translateX(-50%) scale(.7)}body.mob .vsbtn{font-size:16px;padding:10px 8px}}
-@media (orientation:portrait){body.mob #abilp{bottom:calc(108px + env(safe-area-inset-bottom));right:calc(22px + env(safe-area-inset-right))}}
+body.mob #dashp>span,body.mob #abilp>span{display:block;max-width:92%;font-size:10.5px;font-weight:800}
+body.mob #dashp .bar,body.mob #abilp .bar{width:54px;height:5px;margin:3px 0 0}
+body.mob #dashp:active,body.mob #abilp:active{filter:brightness(1.5)}
+@media (orientation:landscape){
+ body.mob #top{left:50%;transform:translateX(-50%) scale(.72);transform-origin:50% 0}
+ body.mob #hud{top:calc(var(--st) + 6px);transform:scale(.6)}
+ body.mob #mm{top:calc(var(--st) + 56px);width:96px;height:96px}
+ body.mob #bossbar{top:calc(var(--st) + 54px);width:min(380px,44vw)}
+ body.mob.inrun #toast{top:calc(var(--st) + 100px)}
+ body.mob #box{max-width:720px}
+ body.mob .clsrow{grid-template-columns:repeat(5,1fr)}
+ body.mob .maps{grid-template-columns:repeat(3,1fr)}
+ body.mob .cards{flex-direction:row}
+ body.mob .achgrid{grid-template-columns:1fr 1fr}
+ body.mob .grid{grid-template-columns:1fr 1fr}
+}
+
 </style></head><body><canvas id="c"></canvas>
 <div id="hud" class="glass"><div class="hrow"><img id="avatar" alt=""><div class="hinfo"><div class="hname"><span id="hname"></span><span class="lv" id="hlv"></span></div><div class="bar"><div id="hpf"></div><span id="hpt"></span></div><div class="bar" id="xpb"><div id="xpf"></div></div></div></div><div class="slabel">Weapons</div><div class="slots" id="wslots"></div><div class="slabel">Passives</div><div class="slots" id="pslots"></div></div>
 <div id="top" class="glass"><div id="timer"></div><div id="mapname"></div></div>
@@ -573,8 +678,8 @@ if(a==='buyslot'){const f=k==='w'?'wSlots':'pSlots',cost=slotCostK(k,META[f]);if
 if(a==='buyitem'&&META.gold>=ITEM_COST[k]&&!META.items.includes(k)){META.gold-=ITEM_COST[k];META.items.push(k);saveMeta();armory('arsenal')}
 if(a==='buyperk'){const r=META.perks[k]||0,cost=perkCost(k);if(r<PERKS[k][2]&&META.gold>=cost){META.gold-=cost;META.perks[k]=r+1;saveMeta()}armory('perks')}});
 let nameT=0;box.addEventListener('input',e=>{if(e.target.id==='nameIn'){heroName=e.target.value.trim().slice(0,16)||'Hero';clearTimeout(nameT);nameT=setTimeout(persist,600)}});
-function show(h){panel.style.display='flex';box.innerHTML=h}
-function hudVisible(v){['hud','top','tr','dashp','abilp','mm'].forEach(id=>$(id).style.display=v?(id==='tr'?'flex':'block'):'none');if(!v)$('bossbar').style.display='none'}
+function show(h){panel.style.display='flex';box.innerHTML=h;box.scrollTop=0;{const lb=box.lastElementChild;if(lb&&lb.children.length===1&&lb.firstElementChild.matches&&lb.firstElementChild.matches('button[data-a=menu]'))lb.classList.add('stickyback')}}
+function hudVisible(v){['hud','top','tr','dashp','abilp','mm'].forEach(id=>$(id).style.display=v?((id==='tr'||id==='dashp'||id==='abilp')?'flex':'block'):'none');if(!v)$('bossbar').style.display='none';document.body.classList.toggle('inrun',!!v)}
 function resume(){mode='play';panel.style.display='none';hudVisible(true);last=performance.now()}
 function toast(t){const el=$('toast');el.textContent=t;el.style.opacity=1;clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.opacity=0,1800)}
 function buildHTML(){return '<div class="build">'+Object.keys(owned).map(n=>'<img src="'+icn(n)+'" title="'+wname(n)+' Lv '+owned[n]+'">').join('')+(S&&S.arc&&ARC[S.arc]?'<span class="arcb" title="'+ARC[S.arc][2]+'">'+ARC[S.arc][0]+' '+ARC[S.arc][1]+'</span>':'')+(S&&S.curse?'<span class="arcb">☠ Curse '+S.curse+'</span>':'')+'</div>'}
@@ -585,7 +690,7 @@ show('<div class="vsmain"><div class="vstop"><span class="vsgold">🪙 '+META.go
 '<button class="vsbtn start" data-a="setup">'+(sv?'NEW RUN':'START')+'</button>'+(leOpen()?'<button class="vsbtn le" data-a="leconf">🌑 THE LAST ECLIPSE<small>'+(META.st.nihil?'Nihil defeated ×'+META.st.nihil:'The final battle')+'</small></button>':'<button class="vsbtn" disabled style="opacity:.55">🔒 ???<small>Win a run on every land · '+MAPS.filter((m,i)=>META.st.mw[i]).length+' / '+MAPS.length+'</small></button>')+'<button class="vsbtn" data-a="daily">📅 DAILY CHALLENGE<small>'+(META.st.daily&&META.st.daily.d===dayKey()?'Today\'s best: '+META.st.daily.best.toLocaleString():'New challenge today')+'</small></button><button class="vsbtn" data-a="story">📜 STORY<small>'+storyCount()+' / '+STORY.length+' chapters</small></button><button class="vsbtn" data-a="armory" data-k="perks">POWER UPS</button><button class="vsbtn" data-a="armory" data-k="skins">COLLECTION</button><button class="vsbtn" data-a="bestiary">BESTIARY <small>'+beastCount()+' / '+beastTotal()+'</small></button><button class="vsbtn" data-a="ach">ACHIEVEMENTS <small>'+na+' / '+ACH.length+'</small></button><button class="vsbtn" data-a="settings">SETTINGS</button>'+(window.EMBER_DESKTOP?'<button class="vsbtn" data-a="quitapp">QUIT</button>':'')+'</div>'+(sv?'<p class="key">Starting a new run replaces your saved run</p>':'')+'</div>')}
 function settingsScreen(){mode='menu';const Q=['Low','Medium','High'],qd=['Faster · fewer particles, no ambience, lower resolution','Balanced · normal resolution, sharpened textures','Best · crisp high-DPI rendering, all effects'];
 const tg=(k,n)=>'<div class="setrow"><span>'+n+'</span><button class="'+(SET[k]?'on':'')+'" data-a="tog" data-k="'+k+'">'+(SET[k]?'ON':'OFF')+'</button></div>';
-show('<h2>⚙ Settings</h2><div class="setbox"><div class="setrow"><span>Graphics quality</span><div class="seg">'+Q.map((q,i)=>'<button class="'+(SET.q===i?'on':'')+'" data-a="setq" data-v="'+i+'">'+q+'</button>').join('')+'</div></div><p class="sub" style="margin:0 0 8px">'+qd[SET.q]+'</p>'+tg('shake','Screen shake')+tg('dn','Damage numbers')+tg('hstop','Hit-stop, knockback & death animations')+['mus','sfx'].map(k=>'<div class="setrow"><span>'+(k==='mus'?'🎵 Music volume':'🔊 Effects volume')+'</span><div class="seg">'+[0,2,4,6,8,10].map(v=>'<button class="'+(SET[k]===v?'on':'')+'" data-a="vol" data-k="'+k+'" data-v="'+v+'">'+(v?v*10+'%':'Off')+'</button>').join('')+'</div></div>').join('')+(window.EMBER_DESKTOP?'<div class="setrow"><span>\uD83D\uDDA5 Fullscreen <small>(F11 / Alt+Enter)</small></span><button data-a="fsapp">Toggle</button></div>':'')+'<div class="setrow"><span>\u26F6 Fullscreen on tap (phones)</span><button class="'+(SET.fs?'on':'')+'" data-a="tog" data-k="fs">'+(SET.fs?'ON':'OFF')+'</button></div><div class="setrow"><span>Secret code</span><span><input id="codeIn" maxlength="20" placeholder="?" style="width:150px;margin:0 6px 0 0"><button data-a="code">Enter</button></span></div></div><div style="margin-top:14px"><button class="primary" data-a="menu">← Back</button></div>')}
+show('<h2>⚙ Settings</h2><div class="setbox"><div class="setrow"><span>Graphics quality</span><div class="seg">'+Q.map((q,i)=>'<button class="'+(SET.q===i?'on':'')+'" data-a="setq" data-v="'+i+'">'+q+'</button>').join('')+'</div></div><p class="sub" style="margin:0 0 8px">'+qd[SET.q]+'</p>'+tg('shake','Screen shake')+tg('dn','Damage numbers')+tg('hstop','Hit-stop, knockback & death animations')+['mus','sfx'].map(k=>'<div class="setrow"><span>'+(k==='mus'?'🎵 Music volume':'🔊 Effects volume')+'</span><div class="seg">'+[0,2,4,6,8,10].map(v=>'<button class="'+(SET[k]===v?'on':'')+'" data-a="vol" data-k="'+k+'" data-v="'+v+'">'+(v?v*10+'%':'Off')+'</button>').join('')+'</div></div>').join('')+(window.EMBER_DESKTOP?'<div class="setrow"><span>\uD83D\uDDA5 Fullscreen <small>(F11 / Alt+Enter)</small></span><button data-a="fsapp">Toggle</button></div>':'')+(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen?'<div class="setrow"><span>\u26F6 Fullscreen on tap (phones)</span><button class="'+(SET.fs?'on':'')+'" data-a="tog" data-k="fs">'+(SET.fs?'ON':'OFF')+'</button></div>':'')+'<div class="setrow"><span>Secret code</span><span><input id="codeIn" maxlength="20" placeholder="?" style="width:150px;margin:0 6px 0 0"><button data-a="code">Enter</button></span></div></div><div style="margin-top:14px"><button class="primary" data-a="menu">← Back</button></div>')}
 function setup(){if(!P)return slotsScreen();mode='menu';hudVisible(false);hero=null;const sv=P.run;if(!META.classes.includes(cls))cls='Mage';if(selMap>=unlocked)selMap=0;
 const clsCards=Object.keys(CLASSES).map(k=>{const C=CLASSES[k],own=META.classes.includes(k),sel=k===cls;
  if(own)return '<button class="clscard'+(sel?' sel':'')+'" data-a="pickcls" data-k="'+k+'"><img src="'+AVATARS[k]+'"><b>'+k+'</b><small>'+C.bonus+'</small><span class="badge '+(sel?'on':'')+'">'+(sel?'✔ SELECTED':'Click to select')+'</span></button>';
