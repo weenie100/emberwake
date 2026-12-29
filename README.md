@@ -1,2 +1,1 @@
-# emberwake
-game idea
+# Emberwake
