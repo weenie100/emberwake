@@ -34,6 +34,7 @@ button:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 24px rgb
 .key{font-size:10px;color:#7f93b8}
 input{font:inherit;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:10px;padding:10px 14px;width:240px;text-align:center;margin-bottom:6px}
 .cont{display:inline-flex;flex-direction:column;align-items:center}.cont small{font-weight:400;opacity:.85}
+body.inrun:not(.mob) #toast{bottom:calc(var(--bs,100px) + 86px)}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);padding:10px 18px;opacity:0;transition:opacity .3s;pointer-events:none;font-weight:600;z-index:5}
 .slot.empty{border:1px dashed rgba(255,255,255,.25);border-radius:9px}.slot.locked{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:13px;opacity:.55}
 .gold{display:inline-block;padding:6px 16px;border-radius:20px;background:rgba(255,200,60,.12);border:1px solid rgba(255,200,60,.4);color:#ffd36b;font-weight:800;margin-bottom:10px}
@@ -125,12 +126,12 @@ input{font:inherit;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,
 .slot.uni{box-shadow:0 0 10px rgba(208,138,255,.7)}
 
 /* ---- skill buttons (dash + hero ability): same round design on PC and phone ---- */
-  .skb{position:fixed;bottom:calc(24px + var(--sb,0px));width:var(--bs,86px);height:var(--bs,86px);border-radius:50%;display:none;align-items:center;justify-content:center;padding:0;margin:0;cursor:pointer;pointer-events:auto;touch-action:none;z-index:4;user-select:none;-webkit-user-select:none;background:conic-gradient(var(--c) calc(var(--p,100)*1%),rgba(255,255,255,.16) 0);box-shadow:0 6px 22px rgba(0,0,0,.55);transition:filter .12s}
+  .skb{position:fixed;bottom:calc(24px + var(--sb,0px));width:var(--bs,100px);height:var(--bs,100px);border-radius:50%;display:none;align-items:center;justify-content:center;padding:0;margin:0;cursor:pointer;pointer-events:auto;touch-action:none;z-index:4;user-select:none;-webkit-user-select:none;background:conic-gradient(var(--c) calc(var(--p,100)*1%),rgba(255,255,255,.16) 0);box-shadow:0 6px 22px rgba(0,0,0,.55);transition:filter .12s}
   .skb .in{position:absolute;inset:6px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;overflow:hidden;background:radial-gradient(circle at 50% 32%,#2e3b6c,#0b1121 80%);text-align:center}
   .skb .in::after{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from calc(var(--p,100)*3.6deg),rgba(4,7,16,.74) calc((100 - var(--p,100))*1%),transparent 0);pointer-events:none}
-  .skb .ic{font-style:normal;font-size:calc(var(--bs,86px)*.31);line-height:1;filter:drop-shadow(0 1px 2px #000)}
-  .skb .nm{font-size:calc(var(--bs,86px)*.108);font-weight:800;letter-spacing:.3px;line-height:1.05;color:#e8eefc;max-width:88%;text-transform:uppercase}
-  .skb .cdn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--bs,86px)*.36);font-weight:900;color:#fff;text-shadow:0 2px 6px #000,0 0 3px #000;z-index:2;font-variant-numeric:tabular-nums}
+  .skb .ic{font-style:normal;font-size:calc(var(--bs,100px)*.31);line-height:1;filter:drop-shadow(0 1px 2px #000)}
+  .skb .nm{font-size:calc(var(--bs,100px)*.108);font-weight:800;letter-spacing:.3px;line-height:1.05;color:#e8eefc;max-width:88%;text-transform:uppercase}
+  .skb .cdn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:calc(var(--bs,100px)*.36);font-weight:900;color:#fff;text-shadow:0 2px 6px #000,0 0 3px #000;z-index:2;font-variant-numeric:tabular-nums}
   .skb .cdn:empty{display:none}
   .skb .kb{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#0b1121;border:1.5px solid var(--c);color:var(--c);font-size:11px;font-weight:800;padding:1px 7px;border-radius:7px;letter-spacing:1px;z-index:3;white-space:nowrap}
   .skb.cool .ic,.skb.cool .nm{opacity:.45}
@@ -139,11 +140,11 @@ input{font:inherit;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,
   .skb.flash{animation:skf .5s ease-out}
   @keyframes skf{0%{transform:scale(1.28);filter:brightness(2.2)}100%{transform:scale(1);filter:none}}
   .skb:hover{filter:brightness(1.14)}.skb:active{transform:scale(.94)}
-  #dashp{right:calc(24px + var(--sr,0px))}
-  #abilp{right:calc(24px + var(--sr,0px) + var(--bs,86px) + 16px)}
+  #dashp{left:calc(50% + 9px)}
+  #abilp{left:calc(50% - var(--bs,100px) - 9px)}
   body.mob .skb{bottom:calc(var(--sb) + 22px)}
-  body.mob #dashp{right:calc(var(--sr) + 18px)}
-  body.mob #abilp{right:calc(var(--sr) + 18px + var(--bs,100px) + 14px)}
+  body.mob #dashp{left:auto;right:calc(var(--sr) + 18px)}
+  body.mob #abilp{left:auto;right:calc(var(--sr) + 18px + var(--bs,100px) + 14px)}
   body.mob .skb .kb{display:none}
 /* ---- mobile build (aligned layout) ---- */
 html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;height:100%}
@@ -668,7 +669,7 @@ function slotsScreen(){if(P&&hero===null)persist();mode='menu';hudVisible(false)
   const m=fixMeta(p.meta),c=CLASSES[m.cls]?m.cls:'Mage';return '<div class="slotc"><div class="sn">Slot '+i+'</div><img src="'+AVATARS[c]+'"><div class="sinfo"><b>'+esc(p.name||'Hero')+'</b><small>🪙 '+m.gold+' gold · '+m.classes.length+'/'+Object.keys(CLASSES).length+' heroes · '+Math.min(MAPS.length,p.unlocked||1)+'/'+MAPS.length+' maps · best '+fmt(m.best||0)+'</small><small>'+(p.run&&MAPS[p.run.map]?'▶ Run in progress: '+MAPS[p.run.map].n+' '+fmt(p.run.time||0):'No run in progress')+' · saved '+new Date(p.updated||Date.now()).toLocaleString()+'</small></div><div class="sbtns"><button class="primary" data-a="useslot" data-v="'+i+'">▶ Play</button><button data-a="export" data-v="'+i+'" title="Export save file">📤 Export</button><button data-a="import" data-v="'+i+'" title="Replace with a save file">📥 Import</button><button data-a="delslot" data-v="'+i+'" title="Delete this slot">🗑</button></div></div>'};
  show('<h1>EMBERWAKE SURVIVORS</h1><p class="sub">Choose a save slot</p>'+rotBtn(1)+(FILEMODE?'<span class="modebadge">💾 Desktop version · save files</span>':'<span class="modebadge br">🌐 Browser version · saves stored in this browser</span>')+'<div class="slotlist">'+[1,2,3].map(card).join('')+'</div><p class="key">'+(FILEMODE?'Your save files are in <b>'+esc(SAVEDIR)+'</b> (slot1.json, slot2.json, slot3.json). Copy them to back up or move to another PC.':'Use 📤 to export a slot as a .json save file and 📥 to import one. The installed desktop version keeps saves as files automatically.')+'</p>')}
 // ---------- input / UI ----------
-let SET={bs:1,fs:1,q:2,shake:1,dn:1,mus:5,sfx:7,hstop:1};try{Object.assign(SET,JSON.parse(localStorage.getItem('ember_settings')||'{}'))}catch(e){}
+let BSZ=100;let SET={bs:1,fs:1,q:2,shake:1,dn:1,mus:5,sfx:7,hstop:1};try{Object.assign(SET,JSON.parse(localStorage.getItem('ember_settings')||'{}'))}catch(e){}
 function saveSet(){try{localStorage.setItem('ember_settings',JSON.stringify(SET))}catch(e){}}
 
 // ---------- mobile build: touch controls, zoomed-out camera, phone defaults ----------
@@ -944,7 +945,7 @@ toast(P[0]+' '+P[1]+'! '+P[3])}
 function drawPows(){for(const p of pows){const P=POW[p.k],bob=Math.sin(time*4+p.x)*4,bl=p.t<6&&Math.sin(time*16)<0;if(bl)continue;ctx.fillStyle='rgba(0,0,0,.4)';ctx.beginPath();ctx.ellipse(p.x,p.y+16,14,5,0,0,7);ctx.fill();ctx.globalCompositeOperation='lighter';ctx.drawImage(glow(P[2]),p.x-34,p.y-34+bob,68,68);ctx.globalCompositeOperation='source-over';
 ctx.save();ctx.translate(p.x,p.y+bob);ctx.rotate(Math.sin(time*2)*.15);ctx.fillStyle='#141824';ctx.strokeStyle=P[2];ctx.lineWidth=3;ctx.beginPath();ctx.roundRect?ctx.roundRect(-15,-15,30,30,8):ctx.rect(-15,-15,30,30);ctx.fill();ctx.stroke();ctx.font='18px "Segoe UI Emoji",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=P[2];ctx.fillText(P[0],0,1);ctx.restore()}
 const b=BF();if(b.inv>0){ctx.strokeStyle='rgba(255,230,128,'+(.5+.3*Math.sin(time*10))+')';ctx.lineWidth=4;ctx.beginPath();ctx.arc(hero.x,hero.y-10,40,0,7);ctx.stroke()}if(b.dmg>0)ctx.drawImage(glow('#ff4a3a'),hero.x-40,hero.y-50,80,80)}
-function drawBuffs(){if(S.gz>0){ctx.fillStyle='rgba(255,190,40,'+(.12+.04*Math.sin(time*3))+')';ctx.fillRect(0,0,W,H);ctx.font='900 22px system-ui,sans-serif';ctx.textAlign='center';ctx.fillStyle='#000a';ctx.fillText('✨ GOLDEN RIFT · '+Math.ceil(S.gz)+'s · 🪙 '+(S.gzGold||0),W/2+2,112);ctx.fillStyle='#ffe680';ctx.fillText('✨ GOLDEN RIFT · '+Math.ceil(S.gz)+'s · 🪙 '+(S.gzGold||0),W/2,110)}const b=BF(),act=Object.keys(PDUR).filter(k=>b[k]>0);let x=W/2-act.length*60+5;for(const k of act){const P=POW[k];ctx.fillStyle='rgba(10,14,26,.8)';ctx.strokeStyle=P[2];ctx.lineWidth=2;ctx.beginPath();ctx.roundRect?ctx.roundRect(x,H-128,110,28,14):ctx.rect(x,H-128,110,28);ctx.fill();ctx.stroke();ctx.fillStyle=P[2];ctx.fillRect(x+6,H-106,98*b[k]/PDUR[k],3);ctx.font='bold 12px system-ui,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(P[0]+' '+P[1].split(' ').pop()+' '+Math.ceil(b[k])+'s',x+10,H-115);x+=120}if(b.frz>0){ctx.fillStyle='rgba(120,200,255,.1)';ctx.fillRect(0,0,W,H)}}
+function drawBuffs(){if(S.gz>0){ctx.fillStyle='rgba(255,190,40,'+(.12+.04*Math.sin(time*3))+')';ctx.fillRect(0,0,W,H);ctx.font='900 22px system-ui,sans-serif';ctx.textAlign='center';ctx.fillStyle='#000a';ctx.fillText('✨ GOLDEN RIFT · '+Math.ceil(S.gz)+'s · 🪙 '+(S.gzGold||0),W/2+2,112);ctx.fillStyle='#ffe680';ctx.fillText('✨ GOLDEN RIFT · '+Math.ceil(S.gz)+'s · 🪙 '+(S.gzGold||0),W/2,110)}const b=BF(),act=Object.keys(PDUR).filter(k=>b[k]>0),PY=(typeof MOB!=='undefined'&&MOB)?H-128:H-BSZ-72;let x=W/2-act.length*60+5;for(const k of act){const P=POW[k];ctx.fillStyle='rgba(10,14,26,.8)';ctx.strokeStyle=P[2];ctx.lineWidth=2;ctx.beginPath();ctx.roundRect?ctx.roundRect(x,PY,110,28,14):ctx.rect(x,PY,110,28);ctx.fill();ctx.stroke();ctx.fillStyle=P[2];ctx.fillRect(x+6,PY+22,98*b[k]/PDUR[k],3);ctx.font='bold 12px system-ui,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(P[0]+' '+P[1].split(' ').pop()+' '+Math.ceil(b[k])+'s',x+10,PY+13);x+=120}if(b.frz>0){ctx.fillStyle='rgba(120,200,255,.1)';ctx.fillRect(0,0,W,H)}}
 function nearPortal(x,y){if(!S)return false;const p=S.portal,q=S.coffin;return(p&&Math.abs(x-p.x)<130&&Math.abs(y-p.y)<130)||(q&&Math.abs(x-q.x)<90&&Math.abs(y-q.y)<90)}
 function placeAway(d0,d1){let p;for(let i=0;i<30;i++){const a=Math.random()*6.283,d=d0+Math.random()*(d1-d0);p={x:Math.round(Math.cos(a)*d),y:Math.round(Math.sin(a)*d)};if(typeof inStruct!=='function'||!inStruct(p.x,p.y,180))break}return p}
 function updRift(dt){if(S.portal&&!S.gzUsed&&time>30&&time<240&&Math.hypot(hero.x-S.portal.x,hero.y+16-S.portal.y)<44){S.gzUsed=1;S.gz=40;S.gzGold=0;S.gzRet={x:S.portal.x,y:S.portal.y+90};enemies=[];ebul=[];zones=[];hero.x=90000;hero.y=90000;shake=.8;META.st.gz=(META.st.gz||0)+1;burst(hero.x,hero.y,'#ffd34d',80);toast('✨ GOLDEN RIFT! Tough foes drop gold — survive 40s')}
@@ -1348,7 +1349,7 @@ function skbSet(id,cd,max,name,icon,desc){const el=$(id),st=el._s||(el._s={p:-1,
  if(cd>.35)st.big=1;const ready=cd<=0;if(ready!==st.r){if(ready&&st.r===false&&st.big){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),500)}if(ready)st.big=0;st.r=ready;el.classList.toggle('ready',ready);el.classList.toggle('cool',!ready)}
  const vis=mode==='play';if(st.v!==vis){st.v=vis;el.style.visibility=vis?'visible':'hidden'}}
 function updSkillBtns(){skbSet('dashp',hero.dashCD||0,S.dcd||2,'DASH','⚡','Quick dodge · invulnerable for a moment');const A=ABIL[cls];if(A)skbSet('abilp',hero.abCD||0,A[2],A[0],A[1],A[3])}
-function applyBtnSize(){const sz=(typeof MOB!=='undefined'&&MOB?[84,100,120]:[70,86,104])[Math.max(0,Math.min(2,SET.bs==null?1:SET.bs))];document.documentElement.style.setProperty('--bs',sz+'px')}
+function applyBtnSize(){const sz=(typeof MOB!=='undefined'&&MOB?[64,80,96]:[80,100,120])[Math.max(0,Math.min(2,SET.bs==null?1:SET.bs))];BSZ=sz;document.documentElement.style.setProperty('--bs',sz+'px')}
 ['dashp','abilp'].forEach(id=>{$(id).addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(id==='dashp')dash();else useAbility()},{passive:false})});
 // ---------- render ----------
 const AMBL=[[['#cfc6b8',40,10,16,1.5,0],['#d8ff7a',14,0,-4,2.2,1]],[['#9fd0ff',30,0,-10,1.8,1]],[['#ff9a4d',40,6,-30,1.8,1]],[['#ffffff',70,-12,40,2,0]],[['#b8ff6a',26,4,-6,2,1]],[['#d070ff',36,0,-18,1.8,1]]];
